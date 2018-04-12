@@ -78,7 +78,7 @@ client.CfdiMultiEmisor.Delete(cfdiCreated.Id)
 ```
 Descarga de XML
 ```python
-client.CfdiMultiEmisor.saveAsXML($"factura.xml", cfdiCreated.Id);
+client.CfdiMultiEmisor.saveAsXML("factura.xml", cfdiCreated.Id);
 ```
 Consultar facturas con filtro
 ```python
