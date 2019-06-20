@@ -219,6 +219,103 @@ cfdi = facturama.Cfdi.create(cfdi_object)
 
 ```
 
+## CFDI Complemento de pago
+
+```python
+import facturama 
+
+facturama._credentials = ('username', 'password')
+facturama.sandbox = True
+cfdi_object_complemento_pago = {
+        "Receiver": {
+            "Name": "SERVICIOS ADMINISTRATIVOS AXKAN DEL BAJIO S.C",
+            "CfdiUse": "P01",
+            "Rfc": "XEXX010101000"
+        },
+        "CfdiType": "P",
+        "NameId": "1",
+        "Folio": "93",
+        "ExpeditionPlace": "51873",
+        "Complemento": {
+            "Payments": [{
+                "Date": "2018-10-04",
+                "PaymentForm": "03",
+                "Amount": "11142.21",
+                "RelatedDocuments": [{
+                    "Uuid": "C94C8AF3-C774-4D4C-802E-781411934A6E",
+                    "Serie": "BQ",
+                    "Folio": "2205",
+                    "Currency": "USD",
+                    "ExchangeRate": "19.2107",
+                    "PaymentMethod": "PUE",
+                    "PartialityNumber": "1",
+                    "PreviousBalanceAmount": "1160.00",
+                    "AmountPaid": "580.00",
+                    "ImpSaldoInsoluto": "580.00"
+                }]
+            }]
+        }
+    }
+cfdi = facturama.Cfdi.create(cfdi_object_complemento_pago)
+```
+
+## CFDI Complemento de pago por cuentas de terceros
+```python
+import facturama 
+
+facturama._credentials = ('username', 'password')
+facturama.sandbox = True
+
+cfdi_object_complemento_terceros={
+        "Receiver": {
+            "Name": "Jose de Jesus Romero Alvarado",
+            "CfdiUse": "G03",
+            "Rfc": "ROAJ850914837"
+        },
+        "CfdiType": "I",
+        "NameId": "01",
+        "ExpeditionPlace": "45037",
+        "PaymentForm": "01",
+        "PaymentMethod": "PUE",
+        "Decimals": "2",
+        "Currency": "MXN",
+        "Date": "2019-06-19T12:45:29",
+        "Items": [{
+            "Quantity": "1",
+            "ProductCode": "10121806",
+            "UnitCode": "58",
+            "Unit": " kilogramo neto",
+            "Description": "consumo",
+            "IdentificationNumber": "-",
+            "UnitPrice": "1000",
+            "Subtotal": "1000.00",
+            "Taxes": [{
+                "Name": "IVA",
+                "Rate": "0.16",
+                "Total": "160",
+                "Base": "1000",
+                "IsRetention": "false",
+                "IsFederalTax": "true"
+            }],
+            "Total": "1160.00",
+            "Complement": {
+                "ThirdPartyAccount": {
+                    "Rfc": "ESO1202108R2",
+                    "Name": "Expresion en Software",
+                    "Taxes": [{
+                        "Name": "IVA",
+                        "Rate": "0.16",
+                        "Amount": "1000"
+                    }]
+                }
+            }
+        }]
+    }
+    
+cfdi = facturama.Cfdi.create(cfdi_object_complemento_terceros)
+```
+
+
 ## Descarga CFDI:
 
 
@@ -226,9 +323,9 @@ cfdi = facturama.Cfdi.create(cfdi_object)
 import facturama
 
 facturama._credentials = ('username', 'password')
-facturama.api_lite = True
-html_file = facturama.Cfdi.saveAsHtml('OwMgofF7ZDEM60gerUXudw2', 'nombreArchivo.html')
-pdf_file = facturama.Cfdi.saveAsPdf('OwMgofF7ZDEM60gerUXudw2', 'nombreArchivo.pdf')
+facturama.sandbox = True
+html_file = facturama.Cfdi.saveAsHtml('7eo51BvzV-E16gBx3nnxfQ2', 'nombreArchivo.html')
+pdf_file = facturama.Cfdi.saveAsPdf('7eo51BvzV-E16gBx3nnxfQ2', 'nombreArchivo.pdf')
 
 
 ```
@@ -239,7 +336,6 @@ pdf_file = facturama.Cfdi.saveAsPdf('OwMgofF7ZDEM60gerUXudw2', 'nombreArchivo.pd
 import facturama
 
 facturama._credentials = ('username', 'password')
-facturama.api_lite = True
 facturama.Cfdi.delete('OwMgofF7ZDEM60gerUXudw1')
 ```
 
