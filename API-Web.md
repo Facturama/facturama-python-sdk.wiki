@@ -331,7 +331,7 @@ pdf_file = facturama.Cfdi.saveAsPdf('7eo51BvzV-E16gBx3nnxfQ2', 'nombreArchivo.pd
 ```
 
 ## Cancelar CFDI:
-Consulta la guia en el siguiente link: [Breakdance](https://apisandbox.facturama.mx/guias/api-web/cfdi/cancelacion)
+Consulta la guía en el siguiente link: https://apisandbox.facturama.mx/guias/api-web/cfdi/cancelacion
 - facturama.Cfdi.delete(IDcfdi,type,motive,uuidReplacement)
 - type=(issued or payroll)
 - motive=(01 or 02 or 03 or 04)
