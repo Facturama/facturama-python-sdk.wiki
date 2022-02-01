@@ -331,12 +331,16 @@ pdf_file = facturama.Cfdi.saveAsPdf('7eo51BvzV-E16gBx3nnxfQ2', 'nombreArchivo.pd
 ```
 
 ## Cancelar CFDI:
+facturama.Cfdi.delete(IDcfdi,type,motive,uuidReplacement)
+type=(issued or payroll)
+motive=(01 or 02 or 03 or 04)
+uuidReplacement=(UUID or None)
 
 ```python
 import facturama
 
 facturama._credentials = ('username', 'password')
-facturama.Cfdi.delete('OwMgofF7ZDEM60gerUXudw1')
+facturama.Cfdi.delete('OwMgofF7ZDEM60gerUXudw1','issued', '01', '50AD4DD3-8BA1-4A28-BC1B-F7CD61A8F93D')
 ```
 
 ## Listar CFDI:
