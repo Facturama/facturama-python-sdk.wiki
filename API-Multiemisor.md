@@ -239,7 +239,7 @@ cfdi = facturama.CfdiMultiEmisor.create(cfdi_object_multi_complemento_donativos)
 Consulta la guía en el siguiente link: https://apisandbox.facturama.mx/guias/api-multi/cfdi/cancelacion
 - Estructura- client.CfdiMultiEmisor.Delete(cfdiId, motive, uuidReplacement)
 - motive=(01 or 02 or 03 or 04)
-- uuidReplacement=(UUID or None)
+- uuidReplacement=(UUID or null)
 
 ```python
 client.CfdiMultiEmisor.Delete(cfdiCreated.Id, '01', '50AD4DD3-8BA1-4A28-BC1B-F7CD61A8F93D')
