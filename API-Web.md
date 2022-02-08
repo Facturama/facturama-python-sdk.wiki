@@ -335,7 +335,7 @@ Consulta la guía en el siguiente link: https://apisandbox.facturama.mx/guias/ap
 - Estructura- facturama.Cfdi.delete(cfdiId, type, motive, uuidReplacement)
 - type=(issued or payroll)
 - motive=(01 or 02 or 03 or 04)
-- uuidReplacement=(UUID or None)
+- uuidReplacement=(UUID or null)
 
 ```python
 import facturama
