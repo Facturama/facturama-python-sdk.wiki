@@ -314,6 +314,82 @@ cfdi_object_complemento_terceros={
     
 cfdi = facturama.Cfdi.create(cfdi_object_complemento_terceros)
 ```
+## CFDI 4.0 de Tipo Ingreso
+```python
+import facturama 
+
+facturama._credentials = ('username', 'password')
+
+cfdi_object = {
+        "Folio": "100",
+        "Serie": "R",
+        "Currency": "MXN",
+        "ExpeditionPlace": "78116",
+        "PaymentConditions": "CREDITO A SIETE DIAS",
+        "CfdiType": "I",
+        "PaymentForm": "03",
+        "PaymentMethod": "PUE",
+        "Issuer": {
+            "FiscalRegime": "601",
+            "Rfc": "ESO1202108R2",
+            "Name": "SinDelantal Mexico"
+        },
+        "Receiver": {
+            "Rfc": "EKU9003173C9",
+            "Name": "ESCUELA KEMPER URGATE",
+            "CfdiUse": "P01",
+            "FiscalRegime": "603",
+            "TaxZipCode": "26015"
+        },
+        "Items": [
+            {
+                "ProductCode": "10101504",
+                "IdentificationNumber": "EDL",
+                "Description": "Estudios de viabilidad",
+                "Unit": "NO APLICA",
+                "UnitCode": "MTS",
+                "UnitPrice": 50.0,
+                "Quantity": 2.0,
+                "Subtotal": 100.0,
+                "ObjetoImp": "02",
+                "Taxes": [
+                    {
+                        "Total": 16.0,
+                        "Name": "IVA",
+                        "Base": 100.0,
+                        "Rate": 0.16,
+                        "IsRetention": False
+                    }
+                ],
+                "Total": 116.0
+            },
+            {
+                "ProductCode": "10101504",
+                "IdentificationNumber": "001",
+                "Description": "SERVICIO DE COLOCACION",
+                "Unit": "NO APLICA",
+                "UnitCode": "E49",
+                "UnitPrice": 100.0,
+                "Quantity": 15.0,
+                "Subtotal": 1500.0,
+                "Discount": 0.0,
+                "Taxes": [
+                    {
+                        "Total": 240.0,
+                        "Name": "IVA",
+                        "Base": 1500.0,
+                        "Rate": 0.16,
+                        "IsRetention": False
+                    }
+                ],
+                "Total": 1740.0
+            }
+        ]
+    }
+
+
+cfdi = facturama.Cfdi.create3cfdi_object)
+```
 
 
 ## Descarga CFDI:
