@@ -388,7 +388,7 @@ cfdi_object = {
     }
 
 
-cfdi = facturama.Cfdi.create3cfdi_object)
+cfdi = facturama.Cfdi.create3(cfdi_object)
 ```
 
 
