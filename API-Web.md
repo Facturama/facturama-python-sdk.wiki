@@ -1,7 +1,7 @@
+# Operaciones generales del CFDI
 
-## Crear nuevo Cliente
-
-
+## Clientes
+### Crear Nuevo Cliente
 ```python
 import facturama
 
@@ -39,7 +39,17 @@ customers = facturama.Client.all()
 
 ```
 
-## Obtener Detalles de un Cliente:
+## Eliminar un cliente
+
+```python
+```
+
+## Editar un cliente
+
+```python
+```
+
+## Cliente filtrado por ID:
 
 ```python
 import facturama
@@ -49,13 +59,24 @@ customer = facturama.Client.retrieve('98DY-y6qSikkykW2nhp9kw2')
 
 ```
 
-## Crear nuevo Producto
+## Cliente filtrado por RFC:
 
 ```python
 import facturama
 
 facturama._credentials = ('username', 'password')
+customer = facturama.Client.retrieve('98DY-y6qSikkykW2nhp9kw2')
 
+```
+
+
+### Productos
+## Crear un Nuevo Producto
+
+```python
+import facturama
+
+facturama._credentials = ('username', 'password')
 
 product_object = {
       "Unit": "Servicio",
@@ -103,7 +124,19 @@ products = facturama.Product.all()
 
 ```
 
-## Crear nueva Sucursal (Branch Office)
+## Obtener producto por ID
+
+```python
+```
+
+## Eliminar producto
+
+```python
+```
+
+## Lugares de Expedición
+
+### Crear nueva Sucursal (Branch Office)
   
 ```python
 import facturama 
@@ -140,7 +173,8 @@ sucursales = facturama.BranchOffice.all()
 
 ```
 
-## Crear nuevo CFDI 3.3
+## CFDI 3.3
+### CFDI 3.3 de tipo ingreso
 
 Documentación en https://api.facturama.mx/Docs
  
@@ -219,7 +253,7 @@ cfdi = facturama.Cfdi.create(cfdi_object)
 
 ```
 
-## CFDI Complemento de pago
+### CFDI Complemento de pago
 
 ```python
 import facturama 
@@ -259,7 +293,7 @@ cfdi_object_complemento_pago = {
 cfdi = facturama.Cfdi.create(cfdi_object_complemento_pago)
 ```
 
-## CFDI Complemento de pago por cuentas de terceros
+### CFDI Complemento de pago por cuentas de terceros
 ```python
 import facturama 
 
@@ -390,7 +424,6 @@ cfdi_object = {
 
 cfdi = facturama.Cfdi.create3(cfdi_object)
 ```
-
 
 ## Descarga CFDI:
 
