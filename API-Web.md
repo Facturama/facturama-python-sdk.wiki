@@ -49,6 +49,34 @@ customers = facturama.Client.all()
 ### Editar un cliente
 
 ```python
+facturama._credentials = ('username', 'password')
+    customer_object = {
+        "Id": "jZPCPGXhTG1rfNyD7r8upQ2",
+        "Email": "test@test.com",
+        "EmailOp1": "",
+        "EmailOp2": "",
+        "Rfc": "CACX7605101P8",
+        "Name": "RXOCHILT CASAS CHAVEZ",
+        "CfdiUse": "G01",
+        "TaxResidence": "10740",
+        "FiscalRegime":"605",
+        "NumRegIdTrib": "",
+        "Address": {
+            "Street": "Calle de pruebas",
+            "ExteriorNumber": "123",
+            "InteriorNumber": "456",
+            "Neighborhood": "Santa Teresa",
+            "ZipCode": "10740",
+            "Locality": "Ciudad de México",
+            "Municipality": "La Magdalena Contreras",
+            "State": "Distrito Federal",
+            "Country": "Mex"
+        }
+    }
+
+    updateCustumer=facturama.Client.update(customer_object,'jZPCPGXhTG1rfNyD7r8upQ2')
+    print(facturama.Client.retrieve('jZPCPGXhTG1rfNyD7r8upQ2'))
+
 ```
 
 ### Cliente filtrado por ID:
@@ -61,7 +89,7 @@ customer = facturama.Client.retrieve('98DY-y6qSikkykW2nhp9kw2')
 
 ```
 
-###Cliente filtrado por RFC:
+### Cliente filtrado por RFC:
 
 ```python
 import facturama
