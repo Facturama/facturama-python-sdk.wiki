@@ -1,7 +1,9 @@
 # Operaciones generales del CFDI
 
 ## Clientes
+
 ### Crear Nuevo Cliente
+
 ```python
 import facturama
 
@@ -30,7 +32,7 @@ customer_object = {
 customer = facturama.Client.create(customer_object)
 ```
 
-## Listar Clientes:
+### Listar Clientes:
 ```python
 import facturama
 
@@ -39,27 +41,17 @@ customers = facturama.Client.all()
 
 ```
 
-## Eliminar un cliente
+### Eliminar un cliente
 
 ```python
 ```
 
-## Editar un cliente
+### Editar un cliente
 
 ```python
 ```
 
-## Cliente filtrado por ID:
-
-```python
-import facturama
-
-facturama._credentials = ('username', 'password')
-customer = facturama.Client.retrieve('98DY-y6qSikkykW2nhp9kw2')
-
-```
-
-## Cliente filtrado por RFC:
+### Cliente filtrado por ID:
 
 ```python
 import facturama
@@ -69,9 +61,19 @@ customer = facturama.Client.retrieve('98DY-y6qSikkykW2nhp9kw2')
 
 ```
 
+###Cliente filtrado por RFC:
 
-### Productos
-## Crear un Nuevo Producto
+```python
+import facturama
+
+facturama._credentials = ('username', 'password')
+customer = facturama.Client.retrieve('98DY-y6qSikkykW2nhp9kw2')
+
+```
+
+
+## Productos
+### Crear un Nuevo Producto
 
 ```python
 import facturama
@@ -113,7 +115,7 @@ product = facturama.Product.create(product_object)
 
 ```
 
-## Listar Productos:
+### Listar Productos:
 
 
 ```python
@@ -124,19 +126,19 @@ products = facturama.Product.all()
 
 ```
 
-## Obtener producto por ID
+### Obtener producto por ID
 
 ```python
 ```
 
-## Eliminar producto
+### Eliminar producto
 
 ```python
 ```
 
-## Lugares de Expedición
+### Lugares de Expedición
 
-### Crear nueva Sucursal (Branch Office)
+## Crear nueva Sucursal (Branch Office)
   
 ```python
 import facturama 
@@ -163,7 +165,7 @@ branch = facturama.BranchOffice.create(branch_office_object)
 
 ```
 
-## Listar Sucursales:
+### Listar Sucursales:
 
 ```python
 import facturama
