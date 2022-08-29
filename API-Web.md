@@ -394,16 +394,17 @@ cfdi_object = {
         "PaymentForm": "03",
         "PaymentMethod": "PUE",
         "Issuer": {
-            "FiscalRegime": "601",
-            "Rfc": "ESO1202108R2",
-            "Name": "SinDelantal Mexico"
+            "Rfc":"EKU9003173C9",
+            "Name":"ESCUELA KEMPER URGATE",
+            "CfdiUse":"G03",
+            "FiscalRegime":"603"
         },
         "Receiver": {
-            "Rfc": "EKU9003173C9",
-            "Name": "ESCUELA KEMPER URGATE",
+            "Rfc": "URE180429TM6",
+            "Name": "UNIVERSIDAD ROBOTICA ESPAÑOLA",
             "CfdiUse": "P01",
-            "FiscalRegime": "603",
-            "TaxZipCode": "26015"
+            "FiscalRegime": "601",
+            "TaxZipCode": "65000"
         },
         "Items": [
             {
