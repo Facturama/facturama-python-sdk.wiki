@@ -41,6 +41,29 @@ customers = facturama.Client.all()
 
 ```
 
+### Lista paginada de Clientes:
+```python
+import facturama
+
+facturama._credentials = ('username', 'password')
+#ListarClientesPaginado
+#list(start,length,search)
+#Start: Indice incial (0-n)
+#Length: Tamaño de registros mostrados (1-100)
+#Search: Palabra clave 
+lst_clients=facturama.Client.list(0,100,"")
+#Total de registros
+print(lst_clients["recordsTotal"])
+#Total de registros filtrados
+print(lst_clients["recordsFiltered"])
+#Muestra el contenido del registro '0'
+print(lst_clients["data"][0])
+#muestra el ID del del registro '0'
+print(lst_clients["data"][0]['Id'])
+
+```
+
+
 ### Eliminar un cliente
 
 ```python
@@ -151,6 +174,30 @@ import facturama
 
 facturama._credentials = ('username', 'password')
 products = facturama.Product.all()
+
+```
+
+### Lista pagianda de Productos:
+
+
+```python
+import facturama
+
+facturama._credentials = ('username', 'password')
+#ListarProductosPaginado
+#list(start,length,search)
+#Start: Indice incial (0-n)
+#Length: Tamaño de registros mostrados (1-100)
+#Search: Palabra clave 
+lst_product=facturama.Product.list(0,100,"")
+#Total de registros
+print(lst_product["recordsTotal"])
+#Total de registros filtrados
+print(lst_product["recordsFiltered"])
+#Muestra el contenido del registro '0'
+print(lst_product["data"][1])
+#muestra el ID del del registro '0'
+print(lst_product["data"][0]['Id'])
 
 ```
 
