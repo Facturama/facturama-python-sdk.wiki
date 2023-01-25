@@ -10,25 +10,27 @@ import facturama
 facturama._credentials = ('username', 'password')
 
 customer_object = {
-    "Id": "1111000",
-    "Email": "test@test.com",
-    "Address": {
-        "Street": "Fenix One",
-        "ExteriorNumber": "1",
-        "InteriorNumber": "0",
-        "Neighborhood": "Call me",
-        "ZipCode": "59510",
-        "Locality": "Xiquilpan",
-        "Municipality": "Jiquilpan",
-        "State": "MICHOACAN DE OCAMPO",
-        "Country": "MX"
-    },
-    "Rfc": "GARR900630G98",
-    "Name": "Pollitux",
-    "CfdiUse": "P01",
-    "TaxResidence": "",
-    "NumRegIdTrib": ""
- }
+	"Id":"",
+	"Rfc": "URE180429TM6",
+    "Name": "UNIVERSIDAD ROBOTICA ESPAÑOLA",
+    "FiscalRegime": "601",
+    "Email": "soporte-api@ejemplo.mx",
+    "CfdiUse": "G03",
+    "TaxResidence": "65000",
+    "NumRegIdTrib": "131494-1055",
+    "TaxZipCode": "65000",
+    "Address": 
+	{
+        "Street": "Calle de Pruebas",
+        "ExteriorNumber": "123",
+        "InteriorNumber": "456",
+        "Neighborhood": "COLOMBIA",
+        "ZipCode": "65000",
+        "Locality": "NUEVO LEON",
+        "Municipality": "ANAHUAC",
+        "State": "NUEVO LEON",
+        "Country": "Mex"
+    }}
 customer = facturama.Client.create(customer_object)
 ```
 
@@ -41,7 +43,7 @@ customers = facturama.Client.all()
 
 ```
 
-### Lista paginada de Clientes:
+### Lista páginada de Clientes:
 ```python
 import facturama
 
@@ -67,6 +69,7 @@ print(lst_clients["data"][0]['Id'])
 ### Eliminar un cliente
 
 ```python
+facturama.Client.delete('xEiRPj1PBMfz6tYNZ5FJKQ2')
 ```
 
 ### Editar un cliente
@@ -74,31 +77,30 @@ print(lst_clients["data"][0]['Id'])
 ```python
 facturama._credentials = ('username', 'password')
     customer_object = {
-        "Id": "jZPCPGXhTG1rfNyD7r8upQ2",
-        "Email": "test@test.com",
-        "EmailOp1": "",
-        "EmailOp2": "",
-        "Rfc": "CACX7605101P8",
-        "Name": "RXOCHILT CASAS CHAVEZ",
-        "CfdiUse": "G01",
-        "TaxResidence": "10740",
-        "FiscalRegime":"605",
-        "NumRegIdTrib": "",
-        "Address": {
-            "Street": "Calle de pruebas",
-            "ExteriorNumber": "123",
-            "InteriorNumber": "456",
-            "Neighborhood": "Santa Teresa",
-            "ZipCode": "10740",
-            "Locality": "Ciudad de México",
-            "Municipality": "La Magdalena Contreras",
-            "State": "Distrito Federal",
-            "Country": "Mex"
-        }
-    }
+	"Id":"xEiRPj1PBMfz6tYNZ5FJKQ2",
+	"Rfc": "URE180429TM6",
+    "Name": "UNIVERSIDAD ROBOTICA ESPAÑOLA",
+    "FiscalRegime": "601",
+    "Email": "soporte-api@ejemplo.mx",
+    "CfdiUse": "G03",
+    "TaxResidence": "65000",
+    "NumRegIdTrib": "131494-1055",
+    "TaxZipCode": "65000",
+    "Address": 
+	{
+        "Street": "Calle de Pruebas",
+        "ExteriorNumber": "123",
+        "InteriorNumber": "456",
+        "Neighborhood": "COLOMBIA",
+        "ZipCode": "65000",
+        "Locality": "NUEVO LEON",
+        "Municipality": "ANAHUAC",
+        "State": "NUEVO LEON",
+        "Country": "Mex"
+    }}
 
-    updateCustumer=facturama.Client.update(customer_object,'jZPCPGXhTG1rfNyD7r8upQ2')
-    print(facturama.Client.retrieve('jZPCPGXhTG1rfNyD7r8upQ2'))
+    updateCustumer=facturama.Client.update(customer_object,'xEiRPj1PBMfz6tYNZ5FJKQ2')
+    print(facturama.Client.retrieve('xEiRPj1PBMfz6tYNZ5FJKQ2'))
 
 ```
 
@@ -204,11 +206,13 @@ print(lst_product["data"][0]['Id'])
 ### Obtener producto por ID
 
 ```python
+facturama.Product.retrieve('xEiRPj1PBMfz6tYNZ5FJKQ2')
 ```
 
 ### Eliminar producto
 
 ```python
+facturama.Product.delete('xEiRPj1PBMfz6tYNZ5FJKQ2')
 ```
 
 ### Lugares de Expedición
@@ -262,22 +266,17 @@ facturama._credentials = ('username', 'password')
 
 cfdi_object = {
         "Folio": "100",
-        "Serie": "R",
-        "Currency": "MXN",
-        "ExpeditionPlace": "78116",
+        "ExpeditionPlace": "78140",
         "PaymentConditions": "CREDITO A SIETE DIAS",
         "CfdiType": "I",
         "PaymentForm": "03",
         "PaymentMethod": "PUE",
-        "Issuer": {
-            "FiscalRegime": "601",
-            "Rfc": "ESO1202108R2",
-            "Name": "SinDelantal Mexico"
-        },
         "Receiver": {
-            "Rfc": "XAXX010101000",
-            "Name": "RADIAL SOFTWARE SOLUTIONS",
-            "CfdiUse": "P01"
+            "Rfc": "URE180429TM6",
+            "Name": "UNIVERSIDAD ROBOTICA ESPAÑOLA",
+            "CfdiUse": "G03",
+            "FiscalRegime": "601",
+            "TaxZipCode": "65000"
         },
         "Items": [
             {
@@ -289,6 +288,7 @@ cfdi_object = {
                 "UnitPrice": 50.0,
                 "Quantity": 2.0,
                 "Subtotal": 100.0,
+                "TaxObject": "02",
                 "Taxes": [
                     {
                         "Total": 16.0,
@@ -310,6 +310,7 @@ cfdi_object = {
                 "Quantity": 15.0,
                 "Subtotal": 1500.0,
                 "Discount": 0.0,
+                "TaxObject": "02",
                 "Taxes": [
                     {
                         "Total": 240.0,
@@ -431,27 +432,19 @@ import facturama
 
 facturama._credentials = ('username', 'password')
 
-cfdi_object = {
+cfdi4_object = {
         "Folio": "100",
-        "Serie": "R",
-        "Currency": "MXN",
-        "ExpeditionPlace": "78116",
+        "ExpeditionPlace": "78140",
         "PaymentConditions": "CREDITO A SIETE DIAS",
         "CfdiType": "I",
         "PaymentForm": "03",
         "PaymentMethod": "PUE",
-        "Issuer": {
-            "Rfc":"EKU9003173C9",
-            "Name":"ESCUELA KEMPER URGATE",
-            "CfdiUse":"G03",
-            "FiscalRegime":"603"
-        },
         "Receiver": {
-            "Rfc": "URE180429TM6",
-            "Name": "UNIVERSIDAD ROBOTICA ESPAÑOLA",
-            "CfdiUse": "P01",
-            "FiscalRegime": "601",
-            "TaxZipCode": "65000"
+            "Rfc": "EKU9003173C9",
+            "Name": "ESCUELA KEMPER URGATE",
+            "CfdiUse": "G03",
+            "FiscalRegime": "603",
+            "TaxZipCode": "26015"
         },
         "Items": [
             {
@@ -463,7 +456,7 @@ cfdi_object = {
                 "UnitPrice": 50.0,
                 "Quantity": 2.0,
                 "Subtotal": 100.0,
-                "ObjetoImp": "02",
+                "TaxObject": "02",
                 "Taxes": [
                     {
                         "Total": 16.0,
@@ -474,27 +467,6 @@ cfdi_object = {
                     }
                 ],
                 "Total": 116.0
-            },
-            {
-                "ProductCode": "10101504",
-                "IdentificationNumber": "001",
-                "Description": "SERVICIO DE COLOCACION",
-                "Unit": "NO APLICA",
-                "UnitCode": "E49",
-                "UnitPrice": 100.0,
-                "Quantity": 15.0,
-                "Subtotal": 1500.0,
-                "Discount": 0.0,
-                "Taxes": [
-                    {
-                        "Total": 240.0,
-                        "Name": "IVA",
-                        "Base": 1500.0,
-                        "Rate": 0.16,
-                        "IsRetention": False
-                    }
-                ],
-                "Total": 1740.0
             }
         ]
     }
