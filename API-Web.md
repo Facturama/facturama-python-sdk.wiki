@@ -120,7 +120,7 @@ customer = facturama.Client.retrieve('98DY-y6qSikkykW2nhp9kw2')
 import facturama
 
 facturama._credentials = ('username', 'password')
-customer = facturama.Client.retrieve('98DY-y6qSikkykW2nhp9kw2')
+customer = facturama.Client.listByRfc("EKU9003173C9")
 
 ```
 
